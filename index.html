@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小红书长图文生成器</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="panel">
+    <h2>📝 输入内容</h2>
+    <p class="hint">把 podcast 转录文字 / 长文草稿粘贴进来。工具会自动切分成多张图，每张约 250-350 字。</p>
+
+    <div class="input-group">
+      <label for="title">标题（封面大字）</label>
+      <input type="text" id="title" placeholder="例如：用好 Agent 最重要的技巧不是 Skills，是这四个字。">
+    </div>
+
+    <div class="input-group">
+      <label for="subtitle">副标题 / 钩子（封面小字，可选）</label>
+      <input type="text" id="subtitle" placeholder="例如：我用了几个月才想明白的事">
+    </div>
+
+    <div class="input-group">
+      <label for="author">作者署名</label>
+      <input type="text" id="author" value="作者：Yu" placeholder="作者：Yu">
+    </div>
+
+    <div class="input-group">
+      <label for="outro">结尾页文案（最后一张图，留空则不生成）</label>
+      <input type="text" id="outro" value="关注我，一起==用好 AI==，也一起提升我们的==判断力和品味==" placeholder="关注我，一起用好 AI，也在 AI 时代提升我们的判断力和品味">
+    </div>
+
+    <div class="input-group">
+      <label for="content">正文（支持 Markdown：**加粗**、==高亮==、## 小标题、空行分段）</label>
+      <textarea id="content" placeholder="今天这篇文章，来分享一下我自己最近几个月高强度使用 Agent 之后总结出来的心得。
+
+就四个字。
+
+==约束先行。==
+
+就是在你让 Agent 干任何事情之前，先把规范定好，全局的规矩，项目的规矩，文件夹的规矩。
+
+规矩从上往下穿透，**一层套一层，没有规矩的地方，不动手。**
+
+就这么简单的一个道理，我真的用了好几个月才真正想明白。"></textarea>
+      <div class="char-count" id="charCount">0 字</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="generateBtn">生成预览</button>
+      <button class="btn btn-secondary" id="downloadBtn">下载全部图片</button>
+      <button class="btn btn-secondary" id="demoBtn">加载示例</button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <details>
+      <summary>语法说明（点击展开）</summary>
+      <div>
+        <strong>分段：</strong>用空行分段。每张图大约装 250-350 字，工具会自动按段落组合。<br>
+        <strong>加粗：</strong><code>**这段加粗**</code><br>
+        <strong>黄色高亮：</strong><code>==这段高亮==</code>（关键金句用这个）<br>
+        <strong>小标题：</strong><code>## 小标题</code>（会另起一张图）<br>
+        <strong>代码块：</strong><code>```</code> 包住多行内容<br>
+        <strong>强制分页：</strong><code>---</code> 一行单独写，强制换到下一张图
+      </div>
+    </details>
+  </div>
+
+  <div class="panel">
+    <h2>👁 预览（共 <span id="pageCount">0</span> 张）</h2>
+    <p class="hint">实际导出尺寸 1080×1440（小红书竖图标准）。下方为缩略预览。</p>
+    <div class="preview-area" id="preview">
+      <div class="preview-placeholder">
+        点击"生成预览"或"加载示例"开始
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js" defer></script>
+
+</body>
+</html>

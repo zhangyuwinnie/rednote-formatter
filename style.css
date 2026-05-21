@@ -1,0 +1,443 @@
+:root {
+  --card-width: 1080px;
+  --card-height: 1440px;
+  --preview-width: 360px;
+  --preview-scale: calc(var(--preview-width) / var(--card-width));
+  --preview-height: calc(var(--card-height) * var(--preview-scale));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== app chrome (panels, inputs, buttons) ===== */
+.panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.hint {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.input-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 400px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #ff2442;
+}
+
+.btn {
+  background: #ff2442;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+.btn:hover {
+  background: #e01e3a;
+}
+
+.btn-secondary {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+.preview-area {
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #fafafa;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.preview-card {
+  width: var(--preview-width);
+  height: var(--preview-height);
+  margin: 0 auto 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  transform-origin: top center;
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-card .card {
+  transform: scale(var(--preview-scale));
+  transform-origin: top left;
+}
+
+.preview-placeholder {
+  text-align: center;
+  padding: 60px 20px;
+  color: #aaa;
+}
+
+.card-info {
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.status {
+  padding: 8px 12px;
+  background: #fff8e1;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #f57c00;
+  margin-bottom: 12px;
+  display: none;
+}
+
+.status.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status.error {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.status.show {
+  display: block;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.char-count {
+  font-size: 12px;
+  color: #999;
+  margin-left: auto;
+}
+
+details {
+  margin-top: 12px;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #666;
+  padding: 6px 0;
+}
+
+details > div {
+  padding: 8px;
+  background: #f9f9f9;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* ===== card theme: default ===== */
+.card.theme-default {
+  --card-padding-x: 90px;
+  --card-padding-y: 100px;
+  --content-padding-top: 110px;
+  --content-padding-bottom: 110px;
+  --text-color: #1a1a1a;
+  --muted-color: #666;
+  --footer-color: #ccc;
+  --highlight-bg: #fff4a3;
+  --cover-title-size: 100px;
+  --cover-subtitle-size: 72px;
+  --cover-author-size: 40px;
+  --content-text-size: 42px;
+  --content-heading-size: 52px;
+  --footer-size: 28px;
+  --content-line-height: 1.85;
+  --cover-title-gap: 60px;
+  --cover-subtitle-gap: 80px;
+  --paragraph-gap: 38px;
+  --page-footer-bottom: 60px;
+  width: var(--card-width);
+  height: var(--card-height);
+  background: #fff;
+  padding: var(--card-padding-y) var(--card-padding-x);
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  color: var(--text-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.card.theme-default.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card.theme-default .cover-title {
+  font-size: var(--cover-title-size);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: 2px;
+  margin-bottom: var(--cover-title-gap);
+  color: var(--text-color);
+}
+
+.card.theme-default .cover-subtitle {
+  font-size: var(--cover-subtitle-size);
+  font-weight: 400;
+  color: var(--muted-color);
+  line-height: 1.5;
+  margin-bottom: var(--cover-subtitle-gap);
+  border-left: 6px solid var(--text-color);
+  padding-left: 24px;
+}
+
+.card.theme-default .cover-author {
+  font-size: var(--cover-author-size);
+  color: #999;
+  font-weight: 400;
+}
+
+.card.theme-default.content {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--content-padding-top);
+  padding-bottom: var(--content-padding-bottom);
+}
+
+.card.theme-default .content-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.card.theme-default .content-text {
+  font-size: var(--content-text-size);
+  line-height: var(--content-line-height);
+  font-weight: 400;
+  color: var(--text-color);
+}
+
+.card.theme-default .content-text p {
+  margin-bottom: var(--paragraph-gap);
+}
+
+.card.theme-default .content-text .code-block {
+  margin-bottom: var(--paragraph-gap);
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: #f4f1eb;
+  border: 1px solid #e7e0d3;
+  color: #2c2418;
+  font-family: "SFMono-Regular", "Menlo", "Monaco", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 28px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card.theme-default .content-text .code-block code {
+  font: inherit;
+}
+
+.card.theme-default .content-text .highlight {
+  background: var(--highlight-bg);
+  padding: 2px 4px;
+  position: relative;
+  font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.card.theme-default.export-capture .content-text .highlight.export-highlight {
+  background: transparent;
+  padding: 0;
+  position: static;
+}
+
+.card.theme-default.export-capture .content-text .highlight.export-highlight .highlight-token {
+  display: inline;
+  background: var(--highlight-bg);
+  font-weight: 700;
+  box-shadow:
+    0.08em 0 0 var(--highlight-bg),
+    -0.08em 0 0 var(--highlight-bg);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.card.theme-default .content-text strong {
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.card.theme-default .content-text h3 {
+  font-size: var(--content-heading-size);
+  font-weight: 900;
+  margin-top: 20px;
+  margin-bottom: var(--paragraph-gap);
+  color: var(--text-color);
+}
+
+.card.theme-default .content-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.card.theme-default .page-num,
+.card.theme-default .footer-author {
+  font-size: var(--footer-size);
+  color: var(--footer-color);
+  font-weight: 400;
+}
+
+/* ===== outro: closing follow-me page (white · seal + marker) ===== */
+.card.theme-default.outro {
+  display: flex;
+  flex-direction: column;
+  padding: 200px 100px 140px;
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+.card.theme-default .outro-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1.6;
+  letter-spacing: 2px;
+  color: #1a1a1a;
+}
+
+.card.theme-default .outro-text strong {
+  color: #1a1a1a;
+  font-weight: 900;
+}
+
+.card.theme-default .outro-seal-inline {
+  display: inline-block;
+  background: #b21e36;
+  color: #fff;
+  font-weight: 900;
+  padding: 6px 24px;
+  margin-right: 10px;
+  letter-spacing: 6px;
+  border-radius: 4px;
+  vertical-align: baseline;
+}
+
+.card.theme-default .outro-text .highlight {
+  background: linear-gradient(180deg, transparent 55%, #ffd870 55%, #ffd870 93%, transparent 93%);
+  color: #1a1a1a;
+  font-weight: 900;
+  padding: 0 6px;
+}
+
+.card.theme-default.export-capture .outro-text .highlight.export-highlight {
+  background: transparent;
+  padding: 0;
+}
+
+.card.theme-default.export-capture .outro-text .highlight.export-highlight .highlight-token {
+  display: inline;
+  background: linear-gradient(180deg, transparent 55%, #ffd870 55%, #ffd870 93%, transparent 93%);
+  font-weight: 900;
+  box-shadow:
+    0.08em 0 0 #ffd870,
+    -0.08em 0 0 #ffd870;
+}
+
+.card.theme-default .outro-author {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 400;
+  color: #b0b0b0;
+  letter-spacing: 4px;
+  text-align: right;
+  margin-top: 60px;
+}
+
+.card.theme-default .footer-author {
+  min-width: 0;
+}
+
+.card.theme-default .page-num {
+  flex-shrink: 0;
+}
